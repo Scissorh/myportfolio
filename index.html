@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sakib's Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green: #22c55e;
+      --dark: #0f172a;
+      --text: #1e293b;
+      --muted: #64748b;
+      --bg: #ffffff;
+      --card-bg: #f8fafc;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 60px;
+      border-bottom: 1px solid #e2e8f0;
+      position: sticky;
+      top: 0;
+      background: #fff;
+      z-index: 100;
+    }
+    .nav-logo { font-size: 1.15rem; font-weight: 700; }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--green); }
+
+    /* ── HERO ── */
+    #home {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 70px 60px 60px;
+      min-height: 88vh;
+      gap: 40px;
+    }
+    .hero-left { max-width: 560px; }
+    .hero-left h2 { font-size: 2rem; font-weight: 600; margin-bottom: 6px; }
+    .hero-left h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 28px;
+    }
+    .hero-left h1 span {
+      color: var(--green);
+      border-right: 2px solid var(--green);
+      animation: blink .75s step-end infinite;
+    }
+    @keyframes blink { 50% { border-color: transparent; } }
+
+    .hero-left p {
+      font-size: 0.97rem;
+      line-height: 1.8;
+      color: #374151;
+      text-align: justify;
+      margin-bottom: 36px;
+    }
+    .available-on p {
+      font-weight: 700;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+    .social-icons { display: flex; gap: 18px; }
+    .social-icons a {
+      color: var(--dark);
+      font-size: 1.4rem;
+      transition: color .2s, transform .2s;
+    }
+    .social-icons a:hover { color: var(--green); transform: translateY(-2px); }
+
+    .hero-right img {
+      width: 380px;
+      max-width: 100%;
+      border-radius: 50%;
+      object-fit: contain;
+    }
+
+    /* coder SVG illustration placeholder */
+    .hero-illustration {
+      width: 380px;
+      height: 380px;
+      background: radial-gradient(circle at 60% 40%, #e0f2fe 0%, #f0fdf4 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9rem;
+      flex-shrink: 0;
+    }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 70px 60px; }
+    .section-title {
+      font-size: 1.9rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: #fff; }
+    #about p { line-height: 1.75; font-size: 0.96rem; color: #374151; margin-bottom: 30px; }
+
+    .about-category { margin-bottom: 26px; }
+    .about-category h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 6px;
+    }
+    .about-category p { margin: 0; color: #374151; line-height: 1.7; }
+
+    /* ── PROJECTS ── */
+    #projects {
+      background: var(--dark);
+      color: #fff;
+      text-align: center;
+    }
+    #projects .section-title { color: #fff; }
+    #projects .section-sub { color: #94a3b8; }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 40px;
+      text-align: left;
+    }
+    .project-card {
+      background: #fff;
+      color: var(--text);
+      border-radius: 12px;
+      padding: 28px 26px;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .project-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,.2); }
+    .project-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 12px; }
+    .project-card p { font-size: 0.92rem; line-height: 1.65; color: #475569; margin-bottom: 18px; }
+    .project-card .stack-label { font-weight: 700; font-size: 0.88rem; margin-bottom: 4px; }
+    .project-card .stack { font-size: 0.88rem; color: #475569; }
+
+    /* ── CONTACT ── */
+    #contact { background: #fff; }
+    #contact > p { color: var(--muted); margin-bottom: 32px; font-size: 0.95rem; }
+
+    .contact-card {
+      background: #e8edf5;
+      border-radius: 14px;
+      padding: 36px 32px;
+      max-width: 420px;
+    }
+    .contact-card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 24px; }
+
+    .form-group { margin-bottom: 18px; }
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      background: #fff;
+      outline: none;
+      transition: border-color .2s;
+      resize: vertical;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus { border-color: var(--green); }
+
+    .btn-send {
+      background: var(--dark);
+      color: #fff;
+      border: none;
+      padding: 11px 26px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .btn-send:hover { background: #1e3a5f; }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 30px 60px 24px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .footer-icons { display: flex; gap: 28px; }
+    footer a { color: var(--dark); font-size: 1.35rem; transition: color .2s; }
+    footer a:hover { color: var(--green); }
+    .footer-divider { width: 200px; border: none; border-top: 1px solid #cbd5e1; }
+    .footer-copy { font-size: 0.88rem; color: var(--muted); }
+
+    /* ── TYPING EFFECT ── */
+    #typed-text { color: var(--green); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 14px 22px; }
+      .nav-links { gap: 18px; }
+      #home { flex-direction: column; padding: 40px 22px; min-height: auto; }
+      .hero-illustration { width: 260px; height: 260px; font-size: 6rem; }
+      section { padding: 50px 22px; }
+      footer { padding: 20px 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Sakib's Portfolio</div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home">
+    <div class="hero-left">
+      <h2>Hi, My name is Sakib</h2>
+      <h1>and, I'm a <span id="typed-text"></span></h1>
+      <p>
+        I am a dedicated software developer with a strong foundation in Java and a passion
+        for building efficient, scalable applications. My expertise spans backend
+        development with Spring Boot, as well as full-stack projects using React and Django.
+        I enjoy solving complex problems, and I'm constantly exploring new technologies to
+        refine my skills and stay updated in the fast-evolving tech world. Whether I'm
+        working on freelance projects or personal development, my goal is to deliver
+        high-quality, user-focused solutions that make an impact.
+      </p>
+      <div class="available-on">
+        <p>Available on</p>
+        <div class="social-icons">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a href="#" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Illustration -->
+    <div class="hero-illustration" aria-hidden="true">
+      👨‍💻
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2 class="section-title">About</h2>
+    <p>
+      Hello, I'm Sakib, a passionate software developer skilled in full-stack development
+      with expertise in Java, Spring Boot, React, and Django. With an MCA degree from AKTU
+      University, I focus on delivering efficient and scalable web solutions tailored to
+      client needs.
+    </p>
+
+    <div class="about-category">
+      <h3>Education &amp; Training</h3>
+      <p>Master of Computer Applications (MCA), AKTU University, 2024 &nbsp;|&nbsp; Bachelor's in Computer Applications (BCA), CCSU, 2022</p>
+    </div>
+
+    <div class="about-category">
+      <h3>Skills &amp; Expertise</h3>
+      <p>
+        Proficient in Java, PHP, Python, React, Spring Boot &nbsp;·&nbsp; Experienced with Django, MySQL, JavaScript, HTML/CSS &nbsp;·&nbsp;
+        Strong understanding of object-oriented programming, web architecture, and design principles &nbsp;·&nbsp;
+        Effective problem-solving skills and collaborative team player
+      </p>
+    </div>
+
+    <div class="about-category">
+      <h3>Mission Statement</h3>
+      <p>
+        My mission is to utilize my expertise in full-stack development to create impactful web solutions
+        that help businesses thrive in the digital world. I am committed to continuous growth, embracing
+        challenges, and leveraging my skills to exceed client expectations.
+      </p>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <h2 class="section-title">Projects</h2>
+    <p class="section-sub">Explore some of the successful projects I've worked on.</p>
+
+    <div class="projects-grid">
+      <div class="project-card">
+        <h3>Blog App</h3>
+        <p>A comprehensive blog application built using Django, allowing users to create, edit, and manage blog posts efficiently.</p>
+        <p class="stack-label">Tech Stack:</p>
+        <p class="stack">Django, MySQL</p>
+      </div>
+      <div class="project-card">
+        <h3>Quiz App</h3>
+        <p>A feature-rich quiz application developed to manage multiple-choice quizzes, track scores, and provide a seamless user experience.</p>
+        <p class="stack-label">Tech Stack:</p>
+        <p class="stack">Spring Boot, React</p>
+      </div>
+      <div class="project-card">
+        <h3>E-commerce Website</h3>
+        <p>A fully functional e-commerce website offering user-friendly navigation, product management, and secure payment integration.</p>
+        <p class="stack-label">Tech Stack:</p>
+        <p class="stack">React, Django, MongoDB</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2 class="section-title">Contact me</h2>
+    <p>Please fill out the form below to contact me</p>
+
+    <div class="contact-card">
+      <h3>Send Your Message</h3>
+      <div class="form-group">
+        <label for="fullname">FullName</label>
+        <input type="text" id="fullname" placeholder="Enter your fullname"/>
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="Enter your email address"/>
+      </div>
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" rows="4" placeholder="Enter your Query"></textarea>
+      </div>
+      <button class="btn-send" onclick="handleSend()">Send</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-icons">
+      <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+      <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+    <hr class="footer-divider"/>
+    <p class="footer-copy">© 2024 Your Company. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // ── Typing Effect ──
+    const words = ['Full Stack Developer', 'Java Developer', 'React Developer', 'Django Developer'];
+    let wIdx = 0, cIdx = 0, deleting = false;
+    const el = document.getElementById('typed-text');
+
+    function type() {
+      const word = words[wIdx];
+      if (!deleting) {
+        el.textContent = word.slice(0, ++cIdx);
+        if (cIdx === word.length) { deleting = true; setTimeout(type, 1800); return; }
+      } else {
+        el.textContent = word.slice(0, --cIdx);
+        if (cIdx === 0) { deleting = false; wIdx = (wIdx + 1) % words.length; }
+      }
+      setTimeout(type, deleting ? 60 : 100);
+    }
+    type();
+
+    // ── Contact Send ──
+    function handleSend() {
+      const name = document.getElementById('fullname').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const msg = document.getElementById('message').value.trim();
+      if (!name || !email || !msg) { alert('Please fill out all fields.'); return; }
+      alert(`Thanks ${name}! Your message has been received.`);
+      document.getElementById('fullname').value = '';
+      document.getElementById('email').value = '';
+      document.getElementById('message').value = '';
+    }
+  </script>
+</body>
+</html>
